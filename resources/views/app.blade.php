@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>smPOS</title>
+    <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('smpos-theme') || 'light')</script>
     @routes
     @vite(['resources/js/app.js'])
     @inertiaHead

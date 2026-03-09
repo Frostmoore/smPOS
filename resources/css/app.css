@@ -1,6 +1,7 @@
 @import 'tailwindcss';
+
 @plugin "daisyui" {
-    themes: light, dark;
+  themes: light --default, dark --prefersdark;
 }
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -8,3 +9,60 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 @source '../**/*.vue';
+
+/* ── Custom theme overrides via CSS variables ── */
+[data-theme="light"] {
+  --color-primary: oklch(0.585 0.233 277.12);
+  --color-primary-content: oklch(1 0 0);
+  --color-secondary: oklch(0.541 0.253 293.0);
+  --color-secondary-content: oklch(1 0 0);
+  --color-accent: oklch(0.769 0.188 70.08);
+  --color-accent-content: oklch(0.2 0.02 70);
+  --color-base-100: oklch(1 0 0);
+  --color-base-200: oklch(0.968 0.005 264.53);
+  --color-base-300: oklch(0.929 0.013 255.51);
+  --color-base-content: oklch(0.17 0.025 264.18);
+  --color-success: oklch(0.696 0.171 162.48);
+  --color-error: oklch(0.637 0.237 25.33);
+  --color-warning: oklch(0.769 0.188 70.08);
+  --color-info: oklch(0.623 0.214 259.82);
+}
+
+[data-theme="dark"] {
+  --color-primary: oklch(0.665 0.203 278.23);
+  --color-primary-content: oklch(1 0 0);
+  --color-secondary: oklch(0.67 0.218 293.54);
+  --color-secondary-content: oklch(1 0 0);
+  --color-base-100: oklch(0.159 0.02 264.18);
+  --color-base-200: oklch(0.218 0.021 264.18);
+  --color-base-300: oklch(0.279 0.022 264.18);
+  --color-base-content: oklch(0.929 0.013 255.51);
+}
+
+/* Smooth theme transitions */
+*, *::before, *::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+}
+.product-card, .btn, button, a { transition: none; }
+
+/* Sidebar gradient */
+.sidebar-gradient {
+  background: linear-gradient(160deg, #4338ca 0%, #6d28d9 60%, #4c1d95 100%);
+}
+[data-theme="dark"] .sidebar-gradient {
+  background: linear-gradient(160deg, #1e1b4b 0%, #2e1065 60%, #0f172a 100%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #475569; }
+
+/* POS product card hover */
+.product-card {
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+.product-card:hover  { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,102,241,0.18); }
+.product-card:active { transform: scale(0.96); }

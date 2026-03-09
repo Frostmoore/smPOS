@@ -6,7 +6,8 @@ import { ZiggyVue } from '../../vendor/tightenco/ziggy'
 
 import '../css/app.css'
 
-// Configura CSRF token per axios
+// Configura axios per Sanctum SPA (session cookie + CSRF)
+axios.defaults.withCredentials = true
 axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest'
 const csrfMeta = document.querySelector('meta[name="csrf-token"]')
 if (csrfMeta) {

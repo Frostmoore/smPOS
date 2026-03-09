@@ -8,7 +8,13 @@
       "Bash(php artisan inertia:middleware)",
       "Bash(php artisan migrate:fresh --seed)",
       "Bash(php artisan storage:link)",
-      "Bash(npm run build)"
+      "Bash(npm run build)",
+      "Bash(\"e:\\\\coding\\\\XAMPP\\\\htdocs\\\\smPOS\\\\resources\\\\js\\\\Pages\\\\Products\\\\Index.vue\":*)",
+      "Bash(\"e:\\\\coding\\\\XAMPP\\\\htdocs\\\\smPOS\\\\resources\\\\js\\\\Pages\\\\Products\\\\Form.vue\")",
+      "Bash(\"e:\\\\coding\\\\XAMPP\\\\htdocs\\\\smPOS\\\\resources\\\\js\\\\Pages\\\\Cash\\\\Index.vue\")",
+      "Bash(php artisan config:clear)",
+      "Bash(php artisan route:list --path=api/v1/users)",
+      "Bash(php artisan route:list --path=users)"
     ]
   }
 }
