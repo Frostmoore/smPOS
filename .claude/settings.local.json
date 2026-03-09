@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(composer require laravel/sanctum spatie/laravel-permission inertiajs/inertia-laravel tightenco/ziggy)",
+      "Bash(npm install vue@3 @inertiajs/vue3 @vitejs/plugin-vue tailwindcss @tailwindcss/vite daisyui@latest @headlessui/vue @heroicons/vue axios)",
+      "Bash(php artisan vendor:publish --provider=\"Laravel\\\\Sanctum\\\\SanctumServiceProvider\")",
+      "Bash(php artisan vendor:publish --provider=\"Spatie\\\\Permission\\\\PermissionServiceProvider\")",
+      "Bash(php artisan inertia:middleware)",
+      "Bash(php artisan migrate:fresh --seed)",
+      "Bash(php artisan storage:link)",
+      "Bash(npm run build)"
+    ]
+  }
+}
